@@ -1,0 +1,20 @@
+# Dataset (no subir al repo, pesa mucho y es de Kaggle)
+data/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.env
+venv/
+.venv/
+
+# IDEs
+.idea/
+.vscode/
+*.egg-info/
+
+# Outputs generados
+outputs/
+*.png
+*.jpg
