@@ -1,55 +1,60 @@
 # House Prices Prediction
 
-Proyecto de análisis y predicción del precio de venta de viviendas usando el dataset de Kaggle [House Prices: Advanced Regression Techniques](https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques).
+> 🇪🇸 [Versión en español](README.es.md)
 
-El objetivo es explorar el dataset, entender qué variables influyen más en el precio, y preparar los datos para entrenar un modelo de regresión.
+Project for exploratory analysis and prediction of house sale prices using the Kaggle dataset [House Prices: Advanced Regression Techniques](https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques).
+
+The goal is to explore the dataset, understand which variables have the most influence on price, and prepare the data to train a regression model.
 
 ---
 
-## Estructura
+## Structure
 
 ```
 house-prices-prediction/
-├── data/           # Dataset 
 ├── src/
-│   └── eda.py      # EDA y preprocesado
-├── outputs/        # Gráficas generadas
+│   └── eda.py          # EDA and preprocessing
 ├── .gitignore
-└── README.md
+├── LICENSE
+├── README.es.md
+├── README.md
+└── requirements.txt
 ```
+
+> `data/` is not included in the repository. See instructions below to download the dataset.
 
 ## Dataset
 
-Descargable desde Kaggle:
+Download from Kaggle:
 
 - https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques/data
-- Archivo necesario: `train.csv` → colocarlo en la carpeta `data/`
+- Required file: `train.csv` → place it inside a `data/` folder in the project root
 
-## Qué se hace
+## What this project does
 
-### EDA y preprocesado (`src/eda.py`)
+### EDA and preprocessing (`src/eda.py`)
 
-- Exploración inicial del dataset (1460 viviendas, 81 variables)
-- Estadística descriptiva de las variables numéricas
-- Visualizaciones: histogramas, boxplots y scatter plots para analizar `SalePrice` y su relación con otras variables
-- Matriz de correlación para identificar las variables con más peso en el precio
-- Análisis de valores faltantes y tipos de variables
-- Pipeline de preprocesado: imputación de nulos + One-Hot Encoding para variables categóricas
+- Initial exploration of the dataset (1,460 houses, 81 variables)
+- Descriptive statistics for numerical variables
+- Visualizations: histograms, boxplots and scatter plots to analyze `SalePrice` and its relationship with other variables
+- Correlation matrix to identify the variables with the most influence on price
+- Missing value analysis and variable type identification
+- Preprocessing pipeline: null imputation + One-Hot Encoding for categorical variables
 
-### Conclusiones del análisis
+### Key findings
 
-- `SalePrice` tiene una distribución sesgada a la derecha — viviendas con precios muy elevados que pueden afectar al modelo
-- Variables como `GrLivArea`, `TotalBsmtSF` o `GarageArea` tienen correlación clara con el precio
-- Hay relaciones no lineales y mezcla de tipos de variables, por lo que un modelo como Random Forest debería funcionar mejor que una regresión lineal simple
+- `SalePrice` has a right-skewed distribution — a small number of very high-priced houses can affect model performance
+- Variables like `GrLivArea`, `TotalBsmtSF` and `GarageArea` show a clear correlation with price
+- Non-linear relationships and a mix of variable types suggest that a model like Random Forest should outperform a simple linear regression
 
-## Tecnologías
+## Technologies
 
 - Python
 - pandas, numpy
 - matplotlib, seaborn
 - scikit-learn
 
-## Cómo ejecutar
+## How to run
 
 ```bash
 pip install -r requirements.txt
